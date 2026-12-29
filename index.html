@@ -297,6 +297,12 @@
       font-weight: 400;
       color: var(--text);
     }
+    .form-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
 
     /* Footer */
     footer {
@@ -345,7 +351,7 @@
       nav { display: none; }
     }
     @media (max-width: 600px) {
-      .checkbox-group { grid-template-columns: 1fr; }
+      .checkbox-group, .form-actions { grid-template-columns: 1fr; }
       .qr-grid { grid-template-columns: 1fr 1fr; }
     }
   </style>
@@ -512,7 +518,7 @@
         <h3 data-i18n="direct_channels">Direct Channels</h3>
         <p style="margin-bottom:0.5rem;"><strong>Phone / WhatsApp:</strong> <a href="https://wa.me/85296310396" style="color:var(--teal);">+852 9631 0396</a></p>
         <p style="margin-bottom:0.5rem;"><strong>Email:</strong> <a href="mailto:info@ensovista.com" style="color:var(--teal);">info@ensovista.com</a></p>
-        <p style="margin-bottom:0.5rem;"><strong data-i18n="wechat_label">WeChat:</strong> Lumacihk</p>
+        <p style="margin-bottom:0.5rem;"><strong data-i18n="wechat_label">WeChat</strong>: Lumacihk</p>
 
         <div class="qr-grid">
           <div class="qr-box">
@@ -531,7 +537,7 @@
       <!-- Inquiry Form -->
       <div class="card">
         <h3 data-i18n="form_title">Quick Inquiry Form</h3>
-        <form onsubmit="handleInquiry(event)">
+        <form id="inquiryForm">
           <div class="form-group">
             <label data-i18n="form_role">I am a (select all that apply):</label>
             <div class="checkbox-group">
@@ -550,10 +556,17 @@
             <input type="text" id="apartment" class="form-control" placeholder="e.g., CHESTER (首匯)" />
           </div>
           <div class="form-group">
-            <label data-i18n="form_contact">Name & Contact (Phone / WhatsApp / WeChat / Email)</label>
-            <input type="text" id="contactInfo" class="form-control" required placeholder="Your name & contact" />
+            <label data-i18n="form_name">Name</label>
+            <input type="text" id="clientName" class="form-control" required placeholder="Your name" />
           </div>
-          <button type="submit" class="btn-primary" style="width:100%; border:none; cursor:pointer; font-size:1rem;" data-i18n="form_submit">Submit via WhatsApp</button>
+          <div class="form-group">
+            <label data-i18n="form_contact">Contact (Phone / WhatsApp / WeChat / Email)</label>
+            <input type="text" id="contactInfo" class="form-control" required placeholder="e.g., 9123 4567 / name@email.com" />
+          </div>
+          <div class="form-actions">
+            <button type="button" onclick="sendViaWhatsApp()" class="btn-primary" style="border:none; cursor:pointer; font-size:0.95rem; text-align:center;" data-i18n="btn_submit_wa">Send via WhatsApp</button>
+            <button type="button" onclick="sendViaEmail()" class="btn-outline" style="cursor:pointer; font-size:0.95rem; text-align:center;" data-i18n="btn_submit_email">Send via Email</button>
+          </div>
         </form>
       </div>
     </div>
@@ -612,11 +625,12 @@
         curve_text: "Currently Under Maintenance — Refining Live Dataset & Model. The ESV Rental Curve is being calibrated with updated Hong Kong handover data and will launch soon. Last Updated: December 2026.",
         index_title: "ESV Index",
         index_text: "Currently Under Maintenance — Building Market Research Hub. Our curated indicators (Market Index, Rental Index, Transaction Volume, Mortgage Rates) and monthly market commentary are in progress.",
-        contact_title: "Contact Us", direct_channels: "Direct Channels", wechat_label: "WeChat",
+        contact_title: "Contact Us", direct_channels: "Direct Channels", wechat_label: "WeChat (Lumacihk)",
         form_title: "Quick Inquiry Form", form_role: "I am a (select all that apply):",
         role_l_rent: "Landlord for rent", role_l_sell: "Landlord for sell", role_tenant: "Tenant", role_buyer: "Buyer",
-        form_district: "District", form_apt: "Apartment / Unit", form_contact: "Name & Contact (Phone / WhatsApp / WeChat / Email)",
-        form_submit: "Submit via WhatsApp",
+        form_district: "District", form_apt: "Apartment / Unit",
+        form_name: "Name", form_contact: "Contact (Phone / WhatsApp / WeChat / Email)",
+        btn_submit_wa: "Send via WhatsApp", btn_submit_email: "Send via Email",
         footer_legal: "Information Accuracy & Independent Verification: Content published by EnsoVista—including charts, commentary, neighborhood notes, and listing summaries—is compiled from third-party and public sources believed to be reliable at the time of publication, but completeness and accuracy are not guaranteed. Past performance or historical trends do not indicate future results. Before entering any transaction, lease, or investment, you are strongly encouraged to conduct independent due diligence and confirm title, encumbrances, permitted use, measurements, and regulatory requirements directly with official authorities and qualified advisors.",
         footer_privacy: "Privacy & Communications: Contact details submitted through phone, WhatsApp, WeChat, email, or web forms are collected to provide requested property guidance and client support. Please avoid sending sensitive financial account credentials through messaging channels."
       },
@@ -652,11 +666,12 @@
         curve_text: "系統維護及數據更新中。「ESV 租金曲線」正整合最新香港新盤收樓及成交數據，即將正式推出。最後更新：2026年12月。",
         index_title: "ESV 指數",
         index_text: "系統維護及建置中。「ESV 指數」正整合市場指數、租金指數、成交量及按揭息率等市場指標與每月簡評，敬請期待。",
-        contact_title: "聯絡我們", direct_channels: "直接聯絡", wechat_label: "微信",
+        contact_title: "聯絡我們", direct_channels: "直接聯絡", wechat_label: "微信（Lumacihk）",
         form_title: "快速查詢表單", form_role: "我的身份（可多選）：",
         role_l_rent: "業主放租", role_l_sell: "業主放賣", role_tenant: "租客", role_buyer: "買家",
-        form_district: "地區", form_apt: "樓盤 / 單位", form_contact: "姓名及聯絡方式（電話 / WhatsApp / 微信 / 電郵）",
-        form_submit: "透過 WhatsApp 提交",
+        form_district: "地區", form_apt: "樓盤 / 單位",
+        form_name: "姓名", form_contact: "聯絡方式（電話 / WhatsApp / 微信 / 電郵）",
+        btn_submit_wa: "透過 WhatsApp 發送", btn_submit_email: "透過電郵發送",
         footer_legal: "資訊準確性及獨立核實聲明：EnsoVista（睿地）發佈之內容（包括圖表、市場評論、地區資訊及樓盤摘要）均整理自發佈時相信為可靠之第三方及公開資料，惟並不保證其完整性或準確性。過往表現或歷史趨勢並不代表未來結果。在進行任何物業交易、租賃或投資前，閣下務必自行進行獨立盡職審查，並直接向官方機構及合資格專業顧問核實業權、產權負擔、核准用途、面積及相關法規要求。",
         footer_privacy: "私隱及通訊聲明：閣下透過電話、WhatsApp、微信、電郵或網頁表單提交之聯絡資料，僅用作提供所需之物業顧問及客戶支援服務。請勿透過即時通訊渠道發送敏感之銀行或財務帳戶密碼。"
       },
@@ -692,11 +707,12 @@
         curve_text: "系统维护及数据更新中。“ESV 租金曲线”正整合最新香港新盘收楼及成交数据，即将正式推出。最后更新：2026年12月。",
         index_title: "ESV 指数",
         index_text: "系统维护及建置中。“ESV 指数”正整合市场指数、租金指数、成交量及按揭息率等市场指标与每月简评，敬请期待。",
-        contact_title: "联系我们", direct_channels: "直接联系", wechat_label: "微信",
+        contact_title: "联系我们", direct_channels: "直接联系", wechat_label: "微信（Lumacihk）",
         form_title: "快速查询表单", form_role: "我的身份（可多选）：",
         role_l_rent: "业主放租", role_l_sell: "业主放卖", role_tenant: "租客", role_buyer: "买家",
-        form_district: "地区", form_apt: "楼盘 / 单位", form_contact: "姓名及联系方式（电话 / WhatsApp / 微信 / 电邮）",
-        form_submit: "透过 WhatsApp 提交",
+        form_district: "地区", form_apt: "楼盘 / 单位",
+        form_name: "姓名", form_contact: "联系方式（电话 / WhatsApp / 微信 / 电邮）",
+        btn_submit_wa: "透过 WhatsApp 发送", btn_submit_email: "透过电邮发送",
         footer_legal: "资讯准确性及独立核实声明：EnsoVista（睿地）发布之内容（包括图表、市场评论、地区资讯及楼盘摘要）均整理自发布时相信为可靠之第三方及公开资料，惟并不保证其完整性或准确性。过往表现或历史趋势并不代表未来结果。在进行任何物业交易、租赁或投资前，阁下务必自行进行独立尽职审查，并直接向官方机构及合资格专业顾问核实业权、产权负担、核准用途、面积及相关法规要求。",
         footer_privacy: "隐私及通讯声明：阁下透过电话、WhatsApp、微信、电邮或网页表单提交之联络资料，仅用作提供所需之物业顾问及客户支援服务。请勿透过即时通讯渠道发送敏感之银行或财务账户密码。"
       }
@@ -712,14 +728,35 @@
       });
     }
 
-    function handleInquiry(e) {
-      e.preventDefault();
-      const roles = Array.from(document.querySelectorAll('.checkbox-group input:checked')).map(c => c.value).join(', ') || 'General';
-      const district = document.getElementById('district').value;
-      const apt = document.getElementById('apartment').value;
-      const contact = document.getElementById('contactInfo').value;
-      const msg = `Hi ESV Properties,%0ARole: ${encodeURIComponent(roles)}%0ADistrict: ${encodeURIComponent(district)}%0AApartment/Unit: ${encodeURIComponent(apt)}%0AContact: ${encodeURIComponent(contact)}`;
+    function getInquiryDetails() {
+      const name = document.getElementById('clientName').value.trim();
+      const contact = document.getElementById('contactInfo').value.trim();
+      if (!name || !contact) {
+        alert('Please fill in both your Name and Contact details.');
+        return null;
+      }
+      const roles = Array.from(document.querySelectorAll('.checkbox-group input:checked'))
+        .map(c => c.value).join(', ') || 'General Inquiry';
+      const district = document.getElementById('district').value.trim() || '-';
+      const apt = document.getElementById('apartment').value.trim() || '-';
+      return { name, contact, roles, district, apt };
+    }
+
+    function sendViaWhatsApp() {
+      const d = getInquiryDetails();
+      if (!d) return;
+      const msg = `Hi ESV Properties,%0AName: ${encodeURIComponent(d.name)}%0AContact: ${encodeURIComponent(d.contact)}%0ARole: ${encodeURIComponent(d.roles)}%0ADistrict: ${encodeURIComponent(d.district)}%0AApartment/Unit: ${encodeURIComponent(d.apt)}`;
       window.open(`https://wa.me/85296310396?text=${msg}`, '_blank');
+    }
+
+    function sendViaEmail() {
+      const d = getInquiryDetails();
+      if (!d) return;
+      const subject = encodeURIComponent(`Property Inquiry — ${d.roles} (${d.name})`);
+      const body = encodeURIComponent(
+        `Hi ESV Properties,\n\nName: ${d.name}\nContact: ${d.contact}\nRole: ${d.roles}\nDistrict: ${d.district}\nApartment/Unit: ${d.apt}\n`
+      );
+      window.location.href = `mailto:info@ensovista.com?subject=${subject}&body=${body}`;
     }
   </script>
 </body>
