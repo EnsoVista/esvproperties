@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ESV Properties 睿地 | EnsoVista — Data-Driven Hong Kong Real Estate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F8F6F2;
+      --surface: #FFFFFF;
+      --teal: #2F4F4F;
+      --teal-dark: #223B3B;
+      --terracotta: #C07A5B;
+      --text: #222B2B;
+      --muted: #5F6D6D;
+      --border: #E5E0D8;
+      --badge-bg: #F3EAE5;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', 'Noto Sans TC', 'Noto Sans SC', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', 'Noto Sans TC', 'Noto Sans SC', serif;
+      color: var(--teal);
+      font-weight: 700;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(248, 246, 242, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+    .brand-logo img {
+      height: 46px;
+      width: auto;
+      border-radius: 6px;
+      object-fit: contain;
+    }
+    .brand-name {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--teal);
+      line-height: 1.2;
+    }
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 1.25rem;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+    nav a:hover { color: var(--terracotta); }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .lang-toggle {
+      display: flex;
+      gap: 0.35rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .lang-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--muted);
+      padding: 0.2rem 0.35rem;
+      border-radius: 4px;
+    }
+    .lang-btn.active {
+      color: var(--teal);
+      background: #E9E4DC;
+    }
+    .btn-wa {
+      background: var(--teal);
+      color: #fff;
+      padding: 0.5rem 0.95rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+    .btn-wa:hover { background: var(--teal-dark); }
+
+    /* Sections */
+    .section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 4rem 1.25rem;
+    }
+    .section-title {
+      font-size: 2.2rem;
+      margin-bottom: 0.5rem;
+    }
+    .section-sub {
+      color: var(--muted);
+      margin-bottom: 2rem;
+      max-width: 720px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 4.5rem 1.25rem 3.5rem;
+      max-width: 1120px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      background: var(--badge-bg);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+    .hero p {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 auto 2rem;
+    }
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--teal);
+      color: #fff;
+      padding: 0.85rem 1.65rem;
+      border-radius: 8px;
+      font-weight: 500;
+      display: inline-block;
+    }
+    .btn-outline {
+      border: 1.5px solid var(--teal);
+      color: var(--teal);
+      padding: 0.85rem 1.65rem;
+      border-radius: 8px;
+      font-weight: 500;
+      display: inline-block;
+      background: transparent;
+    }
+
+    /* Grid & Cards */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.5rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+    .card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 0.5rem;
+    }
+    .card-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--teal);
+      background: #EAF0F0;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      margin-bottom: 0.65rem;
+    }
+    .card-tag.maintenance {
+      color: #9A4E2F;
+      background: var(--badge-bg);
+    }
+
+    /* About */
+    .credentials-strip {
+      margin-top: 1.5rem;
+      padding: 1rem 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--terracotta);
+      border-radius: 8px;
+      font-weight: 500;
+      color: var(--teal);
+    }
+
+    /* Strategy CTA bar */
+    .strategy-link {
+      display: inline-block;
+      margin-top: 1.25rem;
+      color: var(--teal);
+      font-weight: 600;
+      border-bottom: 1.5px solid var(--terracotta);
+      padding-bottom: 2px;
+    }
+
+    /* Contact & QR Codes */
+    .qr-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(120px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.25rem;
+    }
+    .qr-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem;
+      text-align: center;
+    }
+    .qr-box img {
+      width: 100%;
+      max-width: 180px;
+      height: auto;
+      display: block;
+      margin: 0 auto 0.6rem;
+      border-radius: 6px;
+    }
+    .qr-box strong {
+      display: block;
+      color: var(--teal);
+      font-size: 0.95rem;
+    }
+    .qr-box span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Form */
+    .form-group { margin-bottom: 1rem; }
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 0.35rem;
+      color: var(--teal);
+    }
+    .form-control {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+    .checkbox-group {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.5rem;
+      font-size: 0.9rem;
+    }
+    .checkbox-group label {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-weight: 400;
+      color: var(--text);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--teal);
+      color: #E8ECEC;
+      padding: 3rem 1.25rem 2rem;
+      margin-top: 3rem;
+      font-size: 0.85rem;
+      line-height: 1.65;
+    }
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .footer-inner h4 {
+      color: #fff;
+      font-size: 1rem;
+      margin-bottom: 0.75rem;
+    }
+    .footer-bottom {
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255,255,255,0.18);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    /* Mobile Floating WhatsApp */
+    .floating-wa {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #25D366;
+      color: #fff;
+      padding: 0.75rem 1.15rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+      z-index: 999;
+    }
+
+    @media (max-width: 900px) {
+      nav { display: none; }
+    }
+    @media (max-width: 600px) {
+      .checkbox-group { grid-template-columns: 1fr; }
+      .qr-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand-logo">
+        <img src="ESV Properties Logo_3.jpg" alt="ESV Properties 睿地 Logo" />
+        <div class="brand-name">ESV Properties<br><span style="font-size:0.85rem;font-weight:400;">睿地</span></div>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#about" data-i18n="nav_about">About Us</a></li>
+          <li><a href="#rent" data-i18n="nav_rent">Rent</a></li>
+          <li><a href="#buy" data-i18n="nav_buy">Buy</a></li>
+          <li><a href="#curve" data-i18n="nav_curve">ESV Rental Curve</a></li>
+          <li><a href="#index" data-i18n="nav_index">ESV Index</a></li>
+          <li><a href="#contact" data-i18n="nav_contact">Contact Us</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <div class="lang-toggle">
+          <button class="lang-btn active" onclick="setLang('en')">EN</button>|
+          <button class="lang-btn" onclick="setLang('tc')">繁</button>|
+          <button class="lang-btn" onclick="setLang('sc')">簡</button>
+        </div>
+        <a href="https://wa.me/85296310396" target="_blank" class="btn-wa">WhatsApp +852 9631 0396</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="eyebrow" data-i18n="eyebrow">Licensed Estate Agency · Hong Kong-Wide</div>
+    <h1 data-i18n="hero_title">Data-Driven Clarity. Personal Guidance.</h1>
+    <p data-i18n="hero_sub">Over two decades of Hong Kong real estate expertise—replacing commission-chasing sales talk with systematic, statistical clarity.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary" data-i18n="cta_landlord">For Landlords (List Property)</a>
+      <a href="#rent" class="btn-outline" data-i18n="cta_tenant">Explore Rent & Buy</a>
+    </div>
+  </section>
+
+  <!-- 1. About Us -->
+  <section id="about" class="section">
+    <h2 class="section-title" data-i18n="about_title">About Us</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3 data-i18n="founder_title">Founder Story</h3>
+        <p data-i18n="founder_text">Our founder began a full-time career in Hong Kong residential real estate right after university graduation—stepping into a dedicated team at Centaline Statelyhome during the storm of the 2008 Lehman Brothers collapse. Learning the craft when markets were tested—not merely booming—shaped an enduring habit of honesty, discipline, and steady judgment.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="phil_title">Our Philosophy (Why ESV)</h3>
+        <p data-i18n="phil_text">Over more than two decades across real estate and startups, one conviction grew stronger: clients deserve more than sales talk. At EnsoVista, we bring statistical rigor and human warmth together—we speak with numbers, not just sales talk—so every move feels calm, informed, and genuinely yours.</p>
+      </div>
+    </div>
+    <div class="credentials-strip" data-i18n="credentials">
+      Licensed Estate Agency · Hong Kong-Wide Coverage (Residential, Commercial & Industrial)
+    </div>
+  </section>
+
+  <!-- 2. Rent -->
+  <section id="rent" class="section">
+    <h2 class="section-title" data-i18n="rent_title">Rent</h2>
+    <div class="grid-2" style="margin-bottom: 2rem;">
+      <div class="card">
+        <span class="card-tag" data-i18n="tag_landlord">For Landlords</span>
+        <h3 data-i18n="rent_landlord_title">Rent-First Strategy</h3>
+        <p data-i18n="rent_landlord_text">Minimize vacancy time and maximize effective net return using data-backed rental positioning.</p>
+        <a href="#contact" class="strategy-link" data-i18n="rent_landlord_cta">Get a Free Rental Positioning Snapshot →</a>
+      </div>
+      <div class="card">
+        <span class="card-tag" data-i18n="tag_tenant">For Tenants</span>
+        <h3 data-i18n="rent_tenant_title">3 New-Build Advantages</h3>
+        <p data-i18n="rent_tenant_text">(1) Brand new condition, (2) Developer defect rectification, (3) Handover-season pricing.</p>
+        <a href="https://wa.me/85296310396" target="_blank" class="strategy-link" data-i18n="rent_tenant_cta">Request Shortlist on WhatsApp →</a>
+      </div>
+    </div>
+
+    <h3 style="margin-bottom: 1rem;" data-i18n="active_campaigns">Active / Upcoming Campaigns</h3>
+    <div class="grid-3" style="margin-bottom: 2rem;">
+      <div class="card">
+        <span class="card-tag" data-i18n="loc_hunghom">Hung Hom</span>
+        <h3>CHESTER (首匯)</h3>
+        <p data-i18n="chester_desc">Layout overview, target tenant demand, and optimal yield positioning.</p>
+        <a href="https://wa.me/85296310396" target="_blank" class="strategy-link" data-i18n="view_details">WhatsApp Shortlist →</a>
+      </div>
+      <div class="card">
+        <span class="card-tag" data-i18n="loc_wch">Wong Chuk Hang</span>
+        <h3>DEEP WATER PAVILIA (滶晨)</h3>
+        <p data-i18n="dwp_desc">Layout overview, target tenant demand, and optimal yield positioning.</p>
+        <a href="https://wa.me/85296310396" target="_blank" class="strategy-link" data-i18n="view_details">WhatsApp Shortlist →</a>
+      </div>
+      <div class="card">
+        <span class="card-tag" data-i18n="loc_np">North Point</span>
+        <h3>STATE PAVILIA (皇都)</h3>
+        <p data-i18n="sp_desc">Layout overview, target tenant demand, and optimal yield positioning.</p>
+        <a href="https://wa.me/85296310396" target="_blank" class="strategy-link" data-i18n="view_details">WhatsApp Shortlist →</a>
+      </div>
+    </div>
+
+    <h3 style="margin-bottom: 0.75rem;" data-i18n="past_campaigns">Past 3 Campaigns</h3>
+    <div class="grid-3">
+      <div class="card"><strong>Sierra Sea</strong> — <span data-i18n="loc_saikung">Sai Kung</span></div>
+      <div class="card"><strong>Topside Residences (高臨)</strong> — <span data-i18n="loc_jordan">Jordan</span></div>
+      <div class="card"><strong>The Pavilia Farm (柏傲莊)</strong> — <span data-i18n="loc_taiwai">Tai Wai</span></div>
+    </div>
+    <a href="#curve" class="btn-outline" style="margin-top:1.75rem;" data-i18n="btn_rent_strategy">View Renting Strategy (ESV Rental Curve)</a>
+  </section>
+
+  <!-- 3. Buy -->
+  <section id="buy" class="section">
+    <h2 class="section-title" data-i18n="buy_title">Buy</h2>
+    <p class="section-sub" data-i18n="buy_sub">Residential Buying & Selling (First-hand new developments & secondary market) plus Commercial & Industrial Advisory across Hong Kong.</p>
+    <div class="grid-2" style="margin-bottom: 1.5rem;">
+      <div class="card">
+        <span class="card-tag" data-i18n="loc_shatin">Shatin</span>
+        <h3>ONE CENTRIC</h3>
+        <p data-i18n="buy_card_note">First-hand residential launch advisory and investment assessment.</p>
+        <a href="#contact" class="strategy-link" data-i18n="btn_inquire">Request Assessment →</a>
+      </div>
+      <div class="card">
+        <span class="card-tag" data-i18n="loc_csw">Cheung Sha Wan</span>
+        <h3>ORO138 高逸</h3>
+        <p data-i18n="buy_card_note">First-hand residential launch advisory and investment assessment.</p>
+        <a href="#contact" class="strategy-link" data-i18n="btn_inquire">Request Assessment →</a>
+      </div>
+    </div>
+    <div class="card">
+      <h3 data-i18n="buy_strategy_title">ESV Buying Strategy (Preview)</h3>
+      <p data-i18n="buy_strategy_text">We do not push hot launches blindly. Every recommendation is evaluated on 3 pillars: (1) Entry price vs. historical band, (2) Rental yield potential, and (3) District catalysts (e.g., Northern Metropolis & education expansion).</p>
+      <a href="#index" class="strategy-link" data-i18n="btn_buy_strategy">View Buying Strategy (ESV Index) →</a>
+    </div>
+  </section>
+
+  <!-- 4. ESV Rental Curve -->
+  <section id="curve" class="section">
+    <div class="card">
+      <span class="card-tag maintenance" data-i18n="status_maintenance">Under Maintenance</span>
+      <h2 class="section-title" data-i18n="curve_title">ESV Rental Curve</h2>
+      <p data-i18n="curve_text">Currently Under Maintenance — Refining Live Dataset & Model. The ESV Rental Curve is being calibrated with updated Hong Kong handover data and will launch soon. Last Updated: December 2026.</p>
+      <a href="#contact" class="btn-primary" style="margin-top:1.25rem;" data-i18n="nav_contact">Contact Us</a>
+    </div>
+  </section>
+
+  <!-- 5. ESV Index -->
+  <section id="index" class="section">
+    <div class="card">
+      <span class="card-tag maintenance" data-i18n="status_maintenance">Under Maintenance</span>
+      <h2 class="section-title" data-i18n="index_title">ESV Index</h2>
+      <p data-i18n="index_text">Currently Under Maintenance — Building Market Research Hub. Our curated indicators (Market Index, Rental Index, Transaction Volume, Mortgage Rates) and monthly market commentary are in progress.</p>
+      <a href="#contact" class="btn-primary" style="margin-top:1.25rem;" data-i18n="nav_contact">Contact Us</a>
+    </div>
+  </section>
+
+  <!-- 6. Contact Us -->
+  <section id="contact" class="section">
+    <h2 class="section-title" data-i18n="contact_title">Contact Us</h2>
+    <div class="grid-2">
+      <!-- Direct Channels & Two QR Codes -->
+      <div class="card">
+        <h3 data-i18n="direct_channels">Direct Channels</h3>
+        <p style="margin-bottom:0.5rem;"><strong>Phone / WhatsApp:</strong> <a href="https://wa.me/85296310396" style="color:var(--teal);">+852 9631 0396</a></p>
+        <p style="margin-bottom:0.5rem;"><strong>Email:</strong> <a href="mailto:info@ensovista.com" style="color:var(--teal);">info@ensovista.com</a></p>
+        <p style="margin-bottom:0.5rem;"><strong data-i18n="wechat_label">WeChat:</strong> Lumacihk</p>
+
+        <div class="qr-grid">
+          <div class="qr-box">
+            <img src="ESV_WhatsApp.png" alt="ESV Properties WhatsApp QR Code" />
+            <strong>WhatsApp</strong>
+            <span>+852 9631 0396</span>
+          </div>
+          <div class="qr-box">
+            <img src="ESV_WeChat.JPG" alt="ESV Properties WeChat QR Code" />
+            <strong data-i18n="wechat_label">WeChat</strong>
+            <span>Lumacihk</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inquiry Form -->
+      <div class="card">
+        <h3 data-i18n="form_title">Quick Inquiry Form</h3>
+        <form onsubmit="handleInquiry(event)">
+          <div class="form-group">
+            <label data-i18n="form_role">I am a (select all that apply):</label>
+            <div class="checkbox-group">
+              <label><input type="checkbox" value="Landlord (Rent)" /> <span data-i18n="role_l_rent">Landlord for rent</span></label>
+              <label><input type="checkbox" value="Landlord (Sell)" /> <span data-i18n="role_l_sell">Landlord for sell</span></label>
+              <label><input type="checkbox" value="Tenant" /> <span data-i18n="role_tenant">Tenant</span></label>
+              <label><input type="checkbox" value="Buyer" /> <span data-i18n="role_buyer">Buyer</span></label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label data-i18n="form_district">District</label>
+            <input type="text" id="district" class="form-control" placeholder="e.g., Sha Tin, Hung Hom" />
+          </div>
+          <div class="form-group">
+            <label data-i18n="form_apt">Apartment / Unit</label>
+            <input type="text" id="apartment" class="form-control" placeholder="e.g., CHESTER (首匯)" />
+          </div>
+          <div class="form-group">
+            <label data-i18n="form_contact">Name & Contact (Phone / WhatsApp / WeChat / Email)</label>
+            <input type="text" id="contactInfo" class="form-control" required placeholder="Your name & contact" />
+          </div>
+          <button type="submit" class="btn-primary" style="width:100%; border:none; cursor:pointer; font-size:1rem;" data-i18n="form_submit">Submit via WhatsApp</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <h4>ESV PROPERTIES 睿地</h4>
+      <p data-i18n="footer_legal">Information Accuracy & Independent Verification: Content published by EnsoVista—including charts, commentary, neighborhood notes, and listing summaries—is compiled from third-party and public sources believed to be reliable at the time of publication, but completeness and accuracy are not guaranteed. Past performance or historical trends do not indicate future results. Before entering any transaction, lease, or investment, you are strongly encouraged to conduct independent due diligence and confirm title, encumbrances, permitted use, measurements, and regulatory requirements directly with official authorities and qualified advisors.</p>
+      <p style="margin-top:0.75rem;" data-i18n="footer_privacy">Privacy & Communications: Contact details submitted through phone, WhatsApp, WeChat, email, or web forms are collected to provide requested property guidance and client support. Please avoid sending sensitive financial account credentials through messaging channels.</p>
+      <div class="footer-bottom">
+        <span>© 2026 ESV Properties (EnsoVista). All rights reserved.</span>
+        <div>
+          <button class="lang-btn" style="color:#fff;" onclick="setLang('en')">EN</button> |
+          <button class="lang-btn" style="color:#fff;" onclick="setLang('tc')">繁</button> |
+          <button class="lang-btn" style="color:#fff;" onclick="setLang('sc')">簡</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/85296310396" target="_blank" class="floating-wa">WhatsApp 9631 0396</a>
+
+  <script>
+    const translations = {
+      en: {
+        nav_about: "About Us", nav_rent: "Rent", nav_buy: "Buy", nav_curve: "ESV Rental Curve", nav_index: "ESV Index", nav_contact: "Contact Us",
+        eyebrow: "Licensed Estate Agency · Hong Kong-Wide",
+        hero_title: "Data-Driven Clarity. Personal Guidance.",
+        hero_sub: "Over two decades of Hong Kong real estate expertise—replacing commission-chasing sales talk with systematic, statistical clarity.",
+        cta_landlord: "For Landlords (List Property)", cta_tenant: "Explore Rent & Buy",
+        about_title: "About Us", founder_title: "Founder Story",
+        founder_text: "Our founder began a full-time career in Hong Kong residential real estate right after university graduation—stepping into a dedicated team at Centaline Statelyhome during the storm of the 2008 Lehman Brothers collapse. Learning the craft when markets were tested—not merely booming—shaped an enduring habit of honesty, discipline, and steady judgment.",
+        phil_title: "Our Philosophy (Why ESV)",
+        phil_text: "Over more than two decades across real estate and startups, one conviction grew stronger: clients deserve more than sales talk. At EnsoVista, we bring statistical rigor and human warmth together—we speak with numbers, not just sales talk—so every move feels calm, informed, and genuinely yours.",
+        credentials: "Licensed Estate Agency · Hong Kong-Wide Coverage (Residential, Commercial & Industrial)",
+        rent_title: "Rent", tag_landlord: "For Landlords", rent_landlord_title: "Rent-First Strategy",
+        rent_landlord_text: "Minimize vacancy time and maximize effective net return using data-backed rental positioning.",
+        rent_landlord_cta: "Get a Free Rental Positioning Snapshot →",
+        tag_tenant: "For Tenants", rent_tenant_title: "3 New-Build Advantages",
+        rent_tenant_text: "(1) Brand new condition, (2) Developer defect rectification, (3) Handover-season pricing.",
+        rent_tenant_cta: "Request Shortlist on WhatsApp →",
+        active_campaigns: "Active / Upcoming Campaigns", past_campaigns: "Past 3 Campaigns",
+        loc_hunghom: "Hung Hom", loc_wch: "Wong Chuk Hang", loc_np: "North Point", loc_saikung: "Sai Kung", loc_jordan: "Jordan", loc_taiwai: "Tai Wai", loc_shatin: "Shatin", loc_csw: "Cheung Sha Wan",
+        chester_desc: "Layout overview, target tenant demand, and optimal yield positioning.",
+        dwp_desc: "Layout overview, target tenant demand, and optimal yield positioning.",
+        sp_desc: "Layout overview, target tenant demand, and optimal yield positioning.",
+        view_details: "WhatsApp Shortlist →", btn_rent_strategy: "View Renting Strategy (ESV Rental Curve)",
+        buy_title: "Buy", buy_sub: "Residential Buying & Selling (First-hand new developments & secondary market) plus Commercial & Industrial Advisory across Hong Kong.",
+        buy_card_note: "First-hand residential launch advisory and investment assessment.", btn_inquire: "Request Assessment →",
+        buy_strategy_title: "ESV Buying Strategy (Preview)",
+        buy_strategy_text: "We do not push hot launches blindly. Every recommendation is evaluated on 3 pillars: (1) Entry price vs. historical band, (2) Rental yield potential, and (3) District catalysts (e.g., Northern Metropolis & education expansion).",
+        btn_buy_strategy: "View Buying Strategy (ESV Index) →",
+        status_maintenance: "Under Maintenance", curve_title: "ESV Rental Curve",
+        curve_text: "Currently Under Maintenance — Refining Live Dataset & Model. The ESV Rental Curve is being calibrated with updated Hong Kong handover data and will launch soon. Last Updated: December 2026.",
+        index_title: "ESV Index",
+        index_text: "Currently Under Maintenance — Building Market Research Hub. Our curated indicators (Market Index, Rental Index, Transaction Volume, Mortgage Rates) and monthly market commentary are in progress.",
+        contact_title: "Contact Us", direct_channels: "Direct Channels", wechat_label: "WeChat",
+        form_title: "Quick Inquiry Form", form_role: "I am a (select all that apply):",
+        role_l_rent: "Landlord for rent", role_l_sell: "Landlord for sell", role_tenant: "Tenant", role_buyer: "Buyer",
+        form_district: "District", form_apt: "Apartment / Unit", form_contact: "Name & Contact (Phone / WhatsApp / WeChat / Email)",
+        form_submit: "Submit via WhatsApp",
+        footer_legal: "Information Accuracy & Independent Verification: Content published by EnsoVista—including charts, commentary, neighborhood notes, and listing summaries—is compiled from third-party and public sources believed to be reliable at the time of publication, but completeness and accuracy are not guaranteed. Past performance or historical trends do not indicate future results. Before entering any transaction, lease, or investment, you are strongly encouraged to conduct independent due diligence and confirm title, encumbrances, permitted use, measurements, and regulatory requirements directly with official authorities and qualified advisors.",
+        footer_privacy: "Privacy & Communications: Contact details submitted through phone, WhatsApp, WeChat, email, or web forms are collected to provide requested property guidance and client support. Please avoid sending sensitive financial account credentials through messaging channels."
+      },
+      tc: {
+        nav_about: "關於我們", nav_rent: "租務", nav_buy: "買賣", nav_curve: "ESV 租金曲線", nav_index: "ESV 指數", nav_contact: "聯絡我們",
+        eyebrow: "持牌地產代理 · 服務覆蓋全港",
+        hero_title: "用數據說話，提供有溫度的專業物業顧問服務。",
+        hero_sub: "二十多年香港地產歷練，拒絕吹噓話術，以系統化、統計學及科學化分析助你安心決策。",
+        cta_landlord: "業主放盤", cta_tenant: "瀏覽租務及買賣",
+        about_title: "關於我們", founder_title: "創辦人故事",
+        founder_text: "大學畢業後，創辦人正值雷曼兄弟倒閉的市場風浪中，加入中原豪宅專業團隊全職起步。在最考驗定力的年代學會實事求是，其後更將地產歷練延伸至初創領域。",
+        phil_title: "我們的理念（為何選擇 ESV）",
+        phil_text: "二十多年來，我們始終相信專業不該流於話術，「用數據說話，不靠推銷話術」，讓每一位業主、買家與租客都能安心做決定。",
+        credentials: "持牌地產代理 · 服務覆蓋全港（住宅、工商及商舖）",
+        rent_title: "租務", tag_landlord: "業主放租", rent_landlord_title: "放租極速策略",
+        rent_landlord_text: "以數據精準定位租金，縮短空置期、提升全年實際回報。",
+        rent_landlord_cta: "免費索取租金定位分析 →",
+        tag_tenant: "租客搵樓", rent_tenant_title: "新盤租樓三大優勢",
+        rent_tenant_text: "(1) 全新未住過、(2) 發展商執漏保修、(3) 集中收樓期筍價優勢。",
+        rent_tenant_cta: "WhatsApp 索取精選盤源 →",
+        active_campaigns: "進行中及即將推出項目", past_campaigns: "過往 3 個成交項目",
+        loc_hunghom: "紅磡", loc_wch: "黃竹坑", loc_np: "北角", loc_saikung: "西貢", loc_jordan: "佐敦", loc_taiwai: "大圍", loc_shatin: "沙田", loc_csw: "長沙灣",
+        chester_desc: "間隔概覽、目標租客需求及最佳租金定位分析。",
+        dwp_desc: "間隔概覽、目標租客需求及最佳租金定位分析。",
+        sp_desc: "間隔概覽、目標租客需求及最佳租金定位分析。",
+        view_details: "WhatsApp 索取盤源 →", btn_rent_strategy: "查看租務策略（ESV 租金曲線）",
+        buy_title: "買賣", buy_sub: "住宅買賣（一手新盤及二手市場）及全港商舖、工商物業買賣與策略配置。",
+        buy_card_note: "一手新盤置業顧問及投資回報評估。", btn_inquire: "預約物業評估 →",
+        buy_strategy_title: "ESV 買樓策略（預覽）",
+        buy_strategy_text: "拒絕盲目追捧新盤。每個建議均建基於三大維度：(1) 入市價與歷史波幅對比、(2) 潛在租金回報、(3) 區域發展催化劑（如北部都會區及教育樞紐擴展）。",
+        btn_buy_strategy: "查看買樓策略（ESV 指數） →",
+        status_maintenance: "系統維護中", curve_title: "ESV 租金曲線",
+        curve_text: "系統維護及數據更新中。「ESV 租金曲線」正整合最新香港新盤收樓及成交數據，即將正式推出。最後更新：2026年12月。",
+        index_title: "ESV 指數",
+        index_text: "系統維護及建置中。「ESV 指數」正整合市場指數、租金指數、成交量及按揭息率等市場指標與每月簡評，敬請期待。",
+        contact_title: "聯絡我們", direct_channels: "直接聯絡", wechat_label: "微信",
+        form_title: "快速查詢表單", form_role: "我的身份（可多選）：",
+        role_l_rent: "業主放租", role_l_sell: "業主放賣", role_tenant: "租客", role_buyer: "買家",
+        form_district: "地區", form_apt: "樓盤 / 單位", form_contact: "姓名及聯絡方式（電話 / WhatsApp / 微信 / 電郵）",
+        form_submit: "透過 WhatsApp 提交",
+        footer_legal: "資訊準確性及獨立核實聲明：EnsoVista（睿地）發佈之內容（包括圖表、市場評論、地區資訊及樓盤摘要）均整理自發佈時相信為可靠之第三方及公開資料，惟並不保證其完整性或準確性。過往表現或歷史趨勢並不代表未來結果。在進行任何物業交易、租賃或投資前，閣下務必自行進行獨立盡職審查，並直接向官方機構及合資格專業顧問核實業權、產權負擔、核准用途、面積及相關法規要求。",
+        footer_privacy: "私隱及通訊聲明：閣下透過電話、WhatsApp、微信、電郵或網頁表單提交之聯絡資料，僅用作提供所需之物業顧問及客戶支援服務。請勿透過即時通訊渠道發送敏感之銀行或財務帳戶密碼。"
+      },
+      sc: {
+        nav_about: "关于我们", nav_rent: "租赁", nav_buy: "买卖", nav_curve: "ESV 租金曲线", nav_index: "ESV 指数", nav_contact: "联系我们",
+        eyebrow: "持牌地产代理 · 服务覆盖全港",
+        hero_title: "用数据说话，提供有温度的专业物业顾问服务。",
+        hero_sub: "二十多年香港地产历练，拒绝吹嘘话术，以系统化、统计学及科学化分析助您安心决策。",
+        cta_landlord: "业主放盘", cta_tenant: "浏览租赁及买卖",
+        about_title: "关于我们", founder_title: "创始人故事",
+        founder_text: "大学毕业后，创始人正值雷曼兄弟倒闭的市场风浪中，加入中原豪宅（Centaline Statelyhome）专业团队全职起步。在最考验定力的年代学会实事求是，其后更将地产历练延伸至初创领域。",
+        phil_title: "我们的理念（为何选择 ESV）",
+        phil_text: "二十多年来，我们始终相信专业不该流于话术，“用数据说话，不靠推销话术”，让每一位业主、买家与租客都能安心做决定。",
+        credentials: "持牌地产代理 · 服务覆盖全港（住宅、工商及商铺）",
+        rent_title: "租赁", tag_landlord: "业主放租", rent_landlord_title: "放租极速策略",
+        rent_landlord_text: "以数据精准定位租金，缩短空置期、提升全年实际回报。",
+        rent_landlord_cta: "免费索取租金定位分析 →",
+        tag_tenant: "租客找房", rent_tenant_title: "新盘租房三大优势",
+        rent_tenant_text: "(1) 全新未住过、(2) 开发商执漏保修、(3) 集中收楼期笋价优势。",
+        rent_tenant_cta: "WhatsApp 索取精选房源 →",
+        active_campaigns: "进行中及即将推出项目", past_campaigns: "过往 3 个成交项目",
+        loc_hunghom: "红磡", loc_wch: "黄竹坑", loc_np: "北角", loc_saikung: "西贡", loc_jordan: "佐敦", loc_taiwai: "大围", loc_shatin: "沙田", loc_csw: "长沙湾",
+        chester_desc: "户型概览、目标租客需求及最佳租金定位分析。",
+        dwp_desc: "户型概览、目标租客需求及最佳租金定位分析。",
+        sp_desc: "户型概览、目标租客需求及最佳租金定位分析。",
+        view_details: "WhatsApp 索取房源 →", btn_rent_strategy: "查看租赁策略（ESV 租金曲线）",
+        buy_title: "买卖", buy_sub: "住宅买卖（一手新盘及二手市场）及全港商铺、工商物业买卖与策略配置。",
+        buy_card_note: "一手新盘置业顾问及投资回报评估。", btn_inquire: "预约物业评估 →",
+        buy_strategy_title: "ESV 买房策略（预览）",
+        buy_strategy_text: "拒绝盲目追捧新盘。每个建议均建基于三大维度：(1) 入市价与历史波幅对比、(2) 潜在租金回报、(3) 区域发展催化剂（如北部都会区及教育枢纽扩展）。",
+        btn_buy_strategy: "查看买房策略（ESV 指数） →",
+        status_maintenance: "系统维护中", curve_title: "ESV 租金曲线",
+        curve_text: "系统维护及数据更新中。“ESV 租金曲线”正整合最新香港新盘收楼及成交数据，即将正式推出。最后更新：2026年12月。",
+        index_title: "ESV 指数",
+        index_text: "系统维护及建置中。“ESV 指数”正整合市场指数、租金指数、成交量及按揭息率等市场指标与每月简评，敬请期待。",
+        contact_title: "联系我们", direct_channels: "直接联系", wechat_label: "微信",
+        form_title: "快速查询表单", form_role: "我的身份（可多选）：",
+        role_l_rent: "业主放租", role_l_sell: "业主放卖", role_tenant: "租客", role_buyer: "买家",
+        form_district: "地区", form_apt: "楼盘 / 单位", form_contact: "姓名及联系方式（电话 / WhatsApp / 微信 / 电邮）",
+        form_submit: "透过 WhatsApp 提交",
+        footer_legal: "资讯准确性及独立核实声明：EnsoVista（睿地）发布之内容（包括图表、市场评论、地区资讯及楼盘摘要）均整理自发布时相信为可靠之第三方及公开资料，惟并不保证其完整性或准确性。过往表现或历史趋势并不代表未来结果。在进行任何物业交易、租赁或投资前，阁下务必自行进行独立尽职审查，并直接向官方机构及合资格专业顾问核实业权、产权负担、核准用途、面积及相关法规要求。",
+        footer_privacy: "隐私及通讯声明：阁下透过电话、WhatsApp、微信、电邮或网页表单提交之联络资料，仅用作提供所需之物业顾问及客户支援服务。请勿透过即时通讯渠道发送敏感之银行或财务账户密码。"
+      }
+    };
+
+    function setLang(lang) {
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.textContent === (lang === 'en' ? 'EN' : lang === 'tc' ? '繁' : '簡'));
+      });
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang][key]) el.textContent = translations[lang][key];
+      });
+    }
+
+    function handleInquiry(e) {
+      e.preventDefault();
+      const roles = Array.from(document.querySelectorAll('.checkbox-group input:checked')).map(c => c.value).join(', ') || 'General';
+      const district = document.getElementById('district').value;
+      const apt = document.getElementById('apartment').value;
+      const contact = document.getElementById('contactInfo').value;
+      const msg = `Hi ESV Properties,%0ARole: ${encodeURIComponent(roles)}%0ADistrict: ${encodeURIComponent(district)}%0AApartment/Unit: ${encodeURIComponent(apt)}%0AContact: ${encodeURIComponent(contact)}`;
+      window.open(`https://wa.me/85296310396?text=${msg}`, '_blank');
+    }
+  </script>
+</body>
+</html>
